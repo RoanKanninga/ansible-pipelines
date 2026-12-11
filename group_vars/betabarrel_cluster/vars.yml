@@ -9,6 +9,7 @@
 # Use lowercase underscore separated names.
 #
 stack_prefix: 'bb'
+
 #
 # Versions of components of our HPC environment, which is managed using Lua+Lmod+EasyBuild.
 # NOTE: when introducing a new version number here for Lua or Lmod,
@@ -20,6 +21,11 @@ lmod_version: 9.4.2
 easybuild_version: 5.4.2
 eb_user: umcg-envsync
 eb_group: umcg-depad
+scr_lfs: tmp05
+tmp_lfs: tmp15
+labgnk_prm: dat45
+labgnk_dat: dat45
+
 group_module_versions:
   umcg-gd:
     NGS_Automated:  # Default NGS_Automated version.
