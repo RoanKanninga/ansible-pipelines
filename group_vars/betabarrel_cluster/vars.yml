@@ -9,7 +9,6 @@
 # Use lowercase underscore separated names.
 #
 stack_prefix: 'bb'
-
 #
 # Versions of components of our HPC environment, which is managed using Lua+Lmod+EasyBuild.
 # NOTE: when introducing a new version number here for Lua or Lmod,
