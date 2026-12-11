@@ -34,8 +34,8 @@ crontabs:
     minute: '4-59/30'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-atd']['NGS_Automated']['default'] }}-bare;
-         copyRawDataToPrm.sh -a -g umcg-atd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-gst/tmp05 -f run01.processGsRawData.finished -p DRAGEN;
-         copySamplesheetsForBatchToPrm.sh -g umcg-atd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-gst/tmp05"
+         copyRawDataToPrm.sh -a -g umcg-atd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-gst/{{ scr_lfs }} -f run01.processGsRawData.finished -p DRAGEN;
+         copySamplesheetsForBatchToPrm.sh -g umcg-atd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-gst/{{ scr_lfs }}"
   - name: NGS_Automated_copyProjectDataToPrm  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-atd-dm
     machines: "{{ groups['chaperone'] | default([]) }}"
@@ -49,14 +49,14 @@ crontabs:
     minute: '6-59/30'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gd']['NGS_Automated']['default'] }}-bare;
-         copyProjectDataToPrm.sh -g umcg-atd -p NGS_RNA -r /groups/umcg-gst/tmp05"
+         copyProjectDataToPrm.sh -g umcg-atd -p NGS_RNA -r /groups/umcg-gst/{{ scr_lfs }}"
   - name: NGS_Automated_copyProjectDataToPrm_external  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-atd-dm
     machines: "{{ groups['chaperone'] | default([]) }}"
     minute: '7-59/30'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gd']['NGS_Automated']['default'] }}-bare;
-         copyProjectDataToPrm.sh -g umcg-atd -p POST_DRAGEN -s -r /groups/umcg-gst/"{{ tmp_lfs }}
+         copyProjectDataToPrm.sh -g umcg-atd -p POST_DRAGEN -s -r /groups/umcg-gst/{{ tmp_lfs }}"
   # Trendanalysis #
   - name: Trendanalysis_copyQCDataToTmp  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-atd-ateambot
@@ -253,8 +253,8 @@ crontabs:
     minute: '4-59/10'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gd']['NGS_Automated']['default'] }}-bare;
-         copyRawDataToPrm.sh -a -g umcg-gd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-genomescan/tmp05 -f run01.processGsRawData.finished -p DRAGEN;
-         copySamplesheetsForBatchToPrm.sh -g umcg-gd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-genomescan/tmp05"
+         copyRawDataToPrm.sh -a -g umcg-gd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-genomescan/{{ scr_lfs }} -f run01.processGsRawData.finished -p DRAGEN;
+         copySamplesheetsForBatchToPrm.sh -g umcg-gd -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }} -r /groups/umcg-genomescan/{{ scr_lfs }}"
   - name: NGS_Automated_copyProjectDataToPrm  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-gd-dm
     machines: "{{ groups['chaperone'] | default([]) }}"
@@ -268,14 +268,14 @@ crontabs:
     minute: '6-59/10'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gd']['NGS_Automated']['default'] }}-bare;
-         copyProjectDataToPrm.sh -g umcg-gd -s -p POST_DRAGEN -r /groups/umcg-genomescan/tmp15"
+         copyProjectDataToPrm.sh -g umcg-gd -s -p POST_DRAGEN -r /groups/umcg-genomescan/{{ tmp_lfs }}"
   - name: NGS_Automated_copyProjectDataToPrm_RNA_external  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-gd-dm
     machines: "{{ groups['chaperone'] | default([]) }}"
     minute: '7-59/10'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gd']['NGS_Automated']['default'] }}-bare;
-         copyProjectDataToPrm.sh -g umcg-gd -p NGS_RNA -r /groups/umcg-genomescan/tmp05"
+         copyProjectDataToPrm.sh -g umcg-gd -p NGS_RNA -r /groups/umcg-genomescan/{{ scr_lfs }} "
   - name: NGS_Automated_cleanupSamplesheets  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-gd-dm
     machines: "{{ groups['chaperone'] | default([]) }}"
@@ -474,7 +474,7 @@ crontabs:
     minute: '2-59/30'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gst']['NGS_Automated']['default'] }}-bare;
-         PullAndProcessGsRawData.sh -g umcg-gst -s all -t tmp05"
+         PullAndProcessGsRawData.sh -g umcg-gst -s all -t {{ scr_lfs }}"
   - name: NGS_Automated_PullGsAnalysisData  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-gst-ateambot
     machines: "{{ groups['user_interface'] | default([]) }}"
@@ -502,7 +502,7 @@ crontabs:
     minute: '6-59/30'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gst']['NGS_Automated']['NGS_RNA'] | default(group_module_versions['umcg-gst']['NGS_Automated']['default']) }}-NGS_RNA-{{ group_module_versions['umcg-gst']['NGS_RNA'] }};
-         startPipeline.sh -g umcg-gst -p NGS_RNA -t tmp05"
+         startPipeline.sh -g umcg-gst -p NGS_RNA -t {{ scr_lfs }}"
   - name: NGS_Automated_calculateProjectMd5s  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-gst-ateambot
     machines: "{{ groups['user_interface'] | default([]) }}"
@@ -516,7 +516,7 @@ crontabs:
     minute: '8-59/30'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gst']['NGS_Automated']['default'] }}-bare;
-         calculateProjectMd5s.sh -g umcg-gst -p NGS_RNA -t tmp05"
+         calculateProjectMd5s.sh -g umcg-gst -p NGS_RNA -t {{ scr_lfs }}"
   ######################################################################################################################
   # umcg-genomescan group (most cronjobs will start 6 times in an hour, with 1 minute gaps in between)
   ######################################################################################################################
@@ -549,7 +549,7 @@ crontabs:
     minute: '2-59/10'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-genomescan']['NGS_Automated']['default'] }}-bare;
-         PullAndProcessGsRawData.sh -g umcg-genomescan -s all -t tmp05"
+         PullAndProcessGsRawData.sh -g umcg-genomescan -s all -t {{ scr_lfs }}"
   - name: NGS_Automated_PullGsAnalysisData  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-genomescan-ateambot
     machines: "{{ groups['user_interface'] | default([]) }}"
@@ -577,7 +577,7 @@ crontabs:
     minute: '6-59/10'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-genomescan']['NGS_Automated']['NGS_RNA'] | default(group_module_versions['umcg-genomescan']['NGS_Automated']['default']) }}-NGS_RNA-{{ group_module_versions['umcg-genomescan']['NGS_RNA'] }};
-         startPipeline.sh -g umcg-genomescan -p NGS_RNA -t tmp05"
+         startPipeline.sh -g umcg-genomescan -p NGS_RNA -t {{ scr_lfs }}"
   - name: NGS_Automated_calculateProjectMd5s  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-genomescan-ateambot
     machines: "{{ groups['user_interface'] | default([]) }}"
@@ -591,7 +591,7 @@ crontabs:
     minute: '8-59/10'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-genomescan']['NGS_Automated']['default'] }}-bare;
-         calculateProjectMd5s.sh -g umcg-genomescan -p NGS_RNA -t tmp05"
+         calculateProjectMd5s.sh -g umcg-genomescan -p NGS_RNA -t {{ scr_lfs }}"
   - name: NGS_Automated_cleanupDataOnTmp  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-genomescan-ateambot
     machines: "{{ groups['user_interface'] | default([]) }}"
@@ -630,14 +630,14 @@ crontabs:
     minute: '2-59/20'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-labgnkbh']['NGS_Automated']['default'] }}-bare;
-         notifications.sh -g umcg-labgnkbh -c -d dat45 -p prm45"
+         notifications.sh -g umcg-labgnkbh -c -d {{ labgnk_dat }} -p {{ labgnk_prm }}"
   - name: NGS_Automated_copyRawDataToPrm_inhouse  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-labgnkbh-dm
     machines: "{{ groups['chaperone'] | default([]) }}"
     minute: '3-59/20'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-labgnkbh']['NGS_Automated']['default'] }}-bare;
-         copyRawDataToPrm.sh -a -g umcg-labgnkbh -p DRAGEN -m prm45 -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }}"
+         copyRawDataToPrm.sh -a -g umcg-labgnkbh -p DRAGEN -m {{ labgnk_prm }} -s {{ groups['jumphost'] | first }}+{{ groups['user_interface'] | first }}"
   #### DIAGNOSTIC CLUSTER ####
   - name: NGS_Automated_startInhouseDragenPipeline  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-labgnkbh-ateambot
@@ -656,7 +656,7 @@ crontabs:
     minute: '1-59/10'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-lab']['NGS_Automated']['default'] }}-bare;
-         moveSequencingData.sh -t tmp05"
+         moveSequencingData.sh -t {{ scr_lfs }}"
   #####################################################################################################################
   # umcg-pgx group (most cronjobs will start 4 times in an hour, with 1 minute gaps in between)
   #####################################################################################################################
