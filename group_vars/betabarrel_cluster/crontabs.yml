@@ -56,7 +56,7 @@ crontabs:
     minute: '7-59/30'
     job: /bin/bash -c "{{ configure_env_in_cronjob }};
          module load NGS_Automated/{{ group_module_versions['umcg-gd']['NGS_Automated']['default'] }}-bare;
-         copyProjectDataToPrm.sh -g umcg-atd -p POST_DRAGEN -s -r /groups/umcg-gst/"tmp_lfs
+         copyProjectDataToPrm.sh -g umcg-atd -p POST_DRAGEN -s -r /groups/umcg-gst/"{{ tmp_lfs }}
   # Trendanalysis #
   - name: Trendanalysis_copyQCDataToTmp  # Unique ID required to update existing cronjob: do not modify.
     user: umcg-atd-ateambot
